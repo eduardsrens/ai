@@ -14,7 +14,7 @@ Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, 
 | [Kārlis](#kārlis) | X | 0,7 | 0,9 | 1,0 | 0,8 | – | 0,9 | **4,3** |
 | [Klāvs](#klāvs) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
 | [Ņikita](https://github.com/nikadon54-pixel/ai) | – | – | – | – | – | – | – | – |
-| [Undīne](#undīne) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,6** |
+| [Undīne](#undīne) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,9 | 0,7 | **5,5** |
 | [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
 | [Zane](#zane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
 | [Žans](#žans) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
@@ -474,10 +474,11 @@ Jautājumi:
 4. Kāpēc macro F1 ir zemāks par accuracy?
 5. Kas ir `zimes.py` un `app.py`, un ar ko tie atšķiras no `live.py`?
 
-**Čūska: 0,8**
+**Čūska: 0,7**
 
 Atņemts:
 
+- C1 Mācās ar Q tabulu, bez stratēģijas (−0,1): `choose_action` pirms Q tabulas izmet gājienus, pēc kuriem uzreiz nāve (`safe_actions`), un soda jau apmeklētās šūnas: darbību daļēji izvēlas ar roku rakstīts noteikums (tāpat kā Klāvam).
 - C4 Uzlabojumi, nejaušais, pārnese (−0,1): Nav nejaušā aģenta mērījuma, 3 uzlabojumu salīdzinājuma, savas kartes un pārneses.
 - C5 `report.html` ar 5 atskaitēm (−0,1): Atskaitē 3 sadaļas (apmācības gaitas vēsture nav saglabāta, novērtējums pa kartēm, metode), nevis 5 atskaites.
 
