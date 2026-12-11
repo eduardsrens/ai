@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><title>Ceļa zīmju atpazīšana — Nikita</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 1050px; margin: 30px auto; padding: 0 16px; color: #222; }
+img { max-width: 100%; border: 1px solid #ddd; }
+table { border-collapse: collapse; margin: 10px 0; } td, th { border: 1px solid #ccc; padding: 4px 9px; }
+tr.best { font-weight: bold; background: #eef6ee; }
+figure { margin: 20px 0; } figcaption { color: #444; }
+</style></head><body>
+<h1>Ceļa zīmju atpazīšana (GTSRB)</h1>
+<p>Atskaiti ģenerē <code>evaluate.py</code>. Labākais modelis pēc validācijas: <b>E6</b>
+(+ klašu svari). Testa kopā (12 630 attēlu): <b>accuracy 99.14 %</b>,
+<b>macro F1 0.9874</b>, kļūdas 108.</p>
+
+<h2>Saturs</h2>
+<ol start="0">
+<li><a href="#f0">0. att. Datu izpēte</a></li>
+<li><a href="#f1">1. att. Treniņa līknes un eksperimenti</a></li>
+<li><a href="#f2">2. att. Zīmju minēšanas režģis</a></li>
+<li><a href="#f3">3. att. Kļūdu matrica 43 × 43</a></li>
+<li><a href="#f4">4. att. Filtru redze (feature maps)</a></li>
+<li><a href="#f5">5. att. 3 pārliecinātākās kļūdas</a></li>
+</ol>
+
+<figure id="f0"><img src="fig0_izpete.png" alt="Izpēte">
+<figcaption><b>0. att.</b> Augšā treniņa attēlu skaits katrā klasē, apakšā 3 paraugi no katras klases (no dažādām
+sērijām). Daudzi attēli ir ļoti tumši vai izplūduši. Klases nav
+līdzsvarotas: lielākajā ir 10 reizes vairāk attēlu nekā mazākajā, tāpēc papildus
+accuracy skatos arī macro F1.</figcaption></figure>
+
+<h2 id="f1">Eksperimenti</h2>
+<p>1. tabula. Visi eksperimenti salīdzināti validācijas kopā (split_train_val, sērijas nejaušā kārtībā, seed = 42).
+„Mazākais val. loss” — epoha, pēc kuras validācijas loss vairs nekrītas (pārmācīšanās sākums, sarkanā līnija
+1. att.). Labākā epoha — epoha ar augstāko validācijas precizitāti; modelis saglabāts tajā.</p>
+<table><tr><th>Kods</th><th>Eksperiments</th><th>Epohas</th><th>Mazākais val. loss</th><th>Labākā epoha</th>
+<th>Validācija, %</th></tr>
+<tr><td>E1</td><td>Bāze: 2 Conv2D, viss attēls 32×32</td><td>12</td><td>12</td><td>10</td><td>93.19</td></tr><tr><td>E2</td><td>+ zīme izgriezta pēc Roi</td><td>12</td><td>7</td><td>7</td><td>94.96</td></tr><tr><td>E3</td><td>Dziļāks: 3 bloki pa 2 Conv2D</td><td>12</td><td>5</td><td>11</td><td>96.31</td></tr><tr><td>E4</td><td>+ BatchNorm</td><td>12</td><td>7</td><td>7</td><td>98.75</td></tr><tr><td>E5</td><td>+ Dropout 0,3, augmentācija, kosinusa lr, 20 epohas</td><td>20</td><td>6</td><td>6</td><td>99.23</td></tr><tr class="best"><td>E6</td><td>+ klašu svari</td><td>20</td><td>14</td><td>16</td><td>99.32</td></tr></table>
+<figure><img src="fig1_liknes.png" alt="Līknes">
+<figcaption><b>1. att.</b> Augšā treniņa (pelēka raustīta) un validācijas loss katram eksperimentam (log skala),
+apakšā validācijas precizitāte. Bez augmentācijas (E1–E4) treniņa loss jau 3.–4. epohā ir 10–100 reizes mazāks par
+validācijas loss: tīkls iegaumē treniņa sērijas, un validācijas loss pēc 5.–7. epohas vairs nekrītas — tā ir
+pārmācīšanās. BatchNorm (E4) validācijas loss samazina vairāk nekā 5 reizes, bet treniņa loss tik un tā nokrītas gandrīz līdz 0. Ar augmentāciju un Dropout (E5, E6) treniņa
+loss krītas lēnāk un paliek tuvu validācijas loss; E6 tie sāk šķirties tikai ap 9. epohu, un validācijas precizitāte
+līdz beigām nekrītas. Tāpēc katrā eksperimentā saglabāju epohu ar labāko validācijas precizitāti.</figcaption></figure>
+
+<figure id="f2"><img src="fig2_minesana.png" alt="Minēšanas režģis">
+<figcaption><b>2. att.</b> 16 testa zīmes: 4 tumšākās, 4 izplūdušākās (no pietiekami gaišajām), 4 slīpākās
+(zīmes rāmītis visvairāk atšķiras no kvadrāta), 3 nejaušas un pārliecinātākā kļūda (visas no dažādām klasēm). Zem
+attēla — divas varbūtīgākās klases ar pārliecību. No pirmajām 15 zīmēm modelis kļūdījās 2: arī ļoti tumšas
+zīmes tas atpazīst, jo treniņā tādu ir daudz un augmentācija maina gaišumu un kontrastu.</figcaption></figure>
+
+<figure id="f3"><img src="fig3_kludu_matrica.png" alt="Kļūdu matrica">
+<figcaption><b>3. att.</b> Kļūdu matrica (krāsa logaritmiskā skalā, skaitļi ārpus diagonāles — kļūdu skaits).
+Gandrīz viss ir uz diagonāles. Biežāk jauktās „dvīņu zīmes” (2. tabula) ir trijstūra brīdinājuma zīmes ar vertikālu
+melnu simbolu (Bīstami pagriezieni → Citas briesmas, Citas briesmas → Luksofors): 32×32 pikseļos izplūdis „!”, līkums
+un luksofors izskatās kā viena vertikāla svītra. Ātruma ierobežojumi jaucas savā starpā (60 → 80, 120 → 80), jo
+atšķiras tikai cipari. Pāri „Galvenais ceļš → Apļveida kustība” veido gandrīz tikai divas fiziskās zīmes: viena
+pārgaismota ar koka stumbru priekšā, otra ļoti izplūdusi.</figcaption></figure>
+<p>2. tabula. Biežāk jauktie pāri.</p>
+<table><tr><th>Patiesā</th><th>Modelis teica</th><th>Reizes</th></tr><tr><td>Galvenais ceļš</td><td>Apļveida kustība</td><td>12</td></tr><tr><td>Bīstami pagriezieni</td><td>Citas briesmas</td><td>11</td></tr><tr><td>Citas briesmas</td><td>Luksofors</td><td>9</td></tr><tr><td>Krustojums ar mazāk svarīgu ceļu</td><td>Sniegs / apledojums</td><td>7</td></tr><tr><td>60 km/h</td><td>80 km/h</td><td>6</td></tr><tr><td>Galvenais ceļš</td><td>Visu ierobežojumu beigas</td><td>5</td></tr><tr><td>120 km/h</td><td>80 km/h</td><td>5</td></tr><tr><td>80 km/h beigas</td><td>Apdzīšanas aizlieguma beigas kravas auto</td><td>5</td></tr></table>
+<p>3. tabula. Klases ar zemāko F1 (macro F1 ir visu 43 klašu F1 vidējais, tāpēc viena vāja klase to samazina vairāk
+nekā accuracy).</p>
+<table><tr><th>ClassId</th><th>Zīme</th><th>F1</th><th>Treniņa attēli</th></tr><tr><td>21</td><td>Bīstami pagriezieni</td><td>0.897</td><td>270</td></tr><tr><td>40</td><td>Apļveida kustība</td><td>0.926</td><td>300</td></tr><tr><td>32</td><td>Visu ierobežojumu beigas</td><td>0.960</td><td>180</td></tr><tr><td>30</td><td>Sniegs / apledojums</td><td>0.960</td><td>360</td></tr><tr><td>26</td><td>Luksofors</td><td>0.968</td><td>480</td></tr></table>
+
+<figure id="f4"><img src="fig4_feature_maps.png" alt="Feature maps">
+<figcaption><b>4. att.</b> STOP zīme un 8 pirmā Conv2D slāņa feature maps (filtri ar lielāko aktivācijas
+izkliedi; gaišs — filtrs šajā vietā reaģē stipri). Šajā treniņā filtri 27 un 17 reaģē uz zīmes augšējo malu
+(horizontālas malas), 16 un 9 — uz kreiso un apakšējo malu (malas citā virzienā), 7 — uz visu sarkano laukumu
+(krāsa), bet 14 un 11 izceļ burtu kontūras. Nākamie slāņi no šīm vienkāršajām malām un krāsām saliek formas un
+simbolus.</figcaption></figure>
+
+<figure id="f5"><img src="fig5_kludas.png" alt="Kļūdas">
+<figcaption><b>5. att.</b> 3 testa attēli, kuros modelis kļūdījās ar vislielāko pārliecību.</figcaption></figure>
+<ol><li><b>100 km/h</b> → modelis <b>120 km/h</b> (100.0 %), attēls 39×40 px. Zīme nofotografēta pretgaismā: fons ir gaišas debesis, bet pati zīme gandrīz melna, un cipari saplūst vienā tumšā laukumā. 100 un 120 atšķiras tikai ar vidējo ciparu, kas šeit nav salasāms, tāpēc modelis redz „apaļa ātruma zīme ar trim cipariem” un izvēlas 120.</li><li><b>50 km/h</b> → modelis <b>30 km/h</b> (100.0 %), attēls 42×48 px. Tumšs, izplūdis kadrs (42×48 px) ar sarkanīgu tonējumu, virs zīmes ir vēl citas zīmes atspīdumi. Cipara 5 augšējā horizontālā svītra nav redzama, un apakšējā daļa 5 un 3 ir vienāda, tāpēc 50 izskatās pēc 30.</li><li><b>Galvenais ceļš</b> → modelis <b>Apļveida kustība</b> (99.7 %), attēls 72×72 px. Zīmei priekšā pa diagonāli iet koka stumbrs, un attēls ir pārgaismots: dzeltenais rombs kļuvis bāli zilgans. Modelis liektu baltu joslu uz gaiša, zilgana fona sajauc ar apļveida kustības zīmes baltajām bultām. Tā pati fiziskā zīme testa kopā ir vairākos kadros, tāpēc pāris „Galvenais ceļš → Apļveida kustība” ir arī biežākais 2. tabulā.</li></ol>
+</body></html>
