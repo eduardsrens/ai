@@ -11,7 +11,7 @@ Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, 
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Ance](#ance) | X | 1,0 | 1,0 | 1,0 | 0,9 | 1,0 | 1,0 | **5,9** |
 | [Artūrs](#artūrs) | X | 0,6 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,2** |
-| [Kārlis](#kārlis) | X | 0,7 | 0,9 | 1,0 | 0,8 | – | 0,9 | **4,3** |
+| [Kārlis](#kārlis) | X | 0,7 | 0,9 | 1,0 | 0,8 | 0,9 | 0,9 | **5,2** |
 | [Klāvs](#klāvs) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
 | [Ņikita](https://github.com/nikadon54-pixel/ai) | – | – | – | – | – | – | – | – |
 | [Undīne](#undīne) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,9 | 0,7 | **5,5** |
@@ -284,6 +284,23 @@ Jautājumi:
 3. Kāpēc bigrammas uzlaboja rezultātu?
 4. Ko rāda precizitāte pēc atsauksmes garuma?
 5. Kā `top_error_evidence` aprēķina katra vārda ieguldījumu?
+
+**Ceļa zīmes: 0,9**
+
+Atņemts:
+
+- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 4 eksperimenti, tests 98,65 %, macro F1 0,979, bet 3 kļūdu „skaidrojumus” ģenerē kods (`_error_reason`: gaišums, asums, ātruma zīmju saraksts), tie nav paša rakstīti.
+
+Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json`.
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko rāda 7. attēls (*feature maps*)?
+2. Cik ilgi uz tava datora strādāja `train.py`, un kurā epohā validācijas precizitāte bija vislabākā?
+3. Kā `_error_reason` nosaka, ka attēls ir „tumšs” vai „izplūdis”? Vai tas tiešām ir kļūdas iemesls?
+4. Kāpēc normalizācija pēc katra konvolūcijas slāņa deva lielāko pieaugumu?
+5. Ko pārbauda `test_signs.py`?
+6. Kas ir `ZIIMES.py`? (tukšs fails, to var izdzēst)
 
 **Čūska: 0,9**
 
