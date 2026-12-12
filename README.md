@@ -2,9 +2,9 @@
 
 ## Iesniegtie darbi
 
-Atjaunots 2026-12-11. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
+Atjaunots 2026-12-12. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
 **–** — nav iesniegts, tukšs lauks — darbs vēl nav uzdots. **Kopā** — visu novērtēto darbu punktu summa.
-Par ko atņemti punkti, jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļā
+Jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļā
 [Vērtējumi](#vērtējumi) faila beigās.
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
@@ -30,6 +30,24 @@ Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 - **IMDB** — modelis, kas pēc filmas atsauksmes teksta nosaka, vai tā ir pozitīva vai negatīva. [Noteikumi](imdb/RULES.md) · [Apraksts](imdb/README.md)
 - **Ceļa zīmes** — neironu tīkls, kas attēlā atpazīst vienu no 43 ceļa zīmju klasēm. [Noteikumi](signs/RULES.md) · [Apraksts](signs/README.md)
 - **Čūska** — čūska, kas spēlē pati un mācās no atalgojuma (Q-learning) kartēs ar sienām. [Noteikumi](snake/RULES.md) · [Apraksts](snake/README.md)
+
+## Kā iesniegt darbu
+
+Strādā tikai savā mapē `<uzdevums>/<vārds_uzvārds>/` (prasības ir uzdevuma `RULES.md`). Pirms katra darba sava fork
+GitHub lapā nospied **Sync fork → Update branch** un VS Code **Source Control** nospied zilo pogu **Sync Changes**
+(vai terminālī ieraksti `git pull`).
+
+1. VS Code kreisajā malā atver **Source Control** (Ctrl+Shift+G).
+2. Pie saviem failiem nospied **+** (*Stage Changes*). Citu mapju un kopīgo failu izmaiņas nepievieno.
+3. Augšā ieraksti īsu aprakstu, piemēram, „Tic-Tac-Toe bots”, un nospied **Commit**.
+4. Nospied zilo pogu **Sync Changes**. Darbs nonāk tavā fork GitHub.
+5. Sava fork GitHub lapā nospied **Contribute → Open pull request → Create pull request**.
+
+Pirmo PR pasniedzējs pārbauda ar roku, nākamos sapludina automātiski, ja tiem nav konfliktu. Labojumus iesniedz tāpat:
+commit un **Sync Changes**. Ja PR vēl nav sapludināts, tas papildinās pats, citādi atver jaunu PR.
+Kopīgos failus (`README.md`, `RULES.md`, turnīra programmas, `.gitignore`) nemaini, un datus vai uztrenētus svarus
+repozitorijā neliec. Ja **Sync fork** ziņo par konfliktu un tavs darbs jau ir oficiālajā repozitorijā, izvēlies
+**Discard commits**.
 
 ## Jaunākā versija citā datorā
 
