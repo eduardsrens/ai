@@ -66,8 +66,8 @@ vai arī noglabā izmaiņas ar `git stash -u` un vēlāk atjauno ar `git stash p
 ## Vērtējumi
 
 Novērtētajiem darbiem tabulā X vietā ir punkti. Iesniegts darbs dod 0,5 punktus, un vēl 0,1 par katru izpildīto
-kritēriju (kritēriji ir zemāk). Ja punkti nav pilni, pie darba ir norādīts, par ko atņemts: to var izlabot un
-iesūtīt ar Pull Request. Uz jautājumiem jāspēj atbildēt aizstāvēšanā, izskaidrojot savu darbu.
+kritēriju (kritēriji ir zemāk). Visas prasības ir katra darba `RULES.md`. Uz jautājumiem jāspēj atbildēt
+aizstāvēšanā, izskaidrojot savu darbu.
 
 ### Ance
 
@@ -106,10 +106,6 @@ Jautājumi:
 
 **IMDB: 0,9**
 
-Atņemts:
-
-- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): Interaktīvā pārbaude ar varbūtību ir, bet 3 pārliecinātāko kļūdu iemesli ir tikai automātiski (`review_error_cues`) un izdrukāti konsolē; nekur nav pierakstīti un izskaidroti.
-
 Jautājumi:
 
 1. Ko dod simbolu n-grammas (`analyzer="char"`, 3–5) papildus vārdiem?
@@ -121,8 +117,6 @@ Jautājumi:
 **Ceļa zīmes: 1,0**
 
 Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json`.
-
-Piezīme: kļūdu skaidrojumi ir ģenerēti automātiski pēc attēla gaišuma un asuma, nevis rakstīti pēc attēla apskates.
 
 Jautājumi:
 
@@ -155,13 +149,6 @@ PNG attēlu, un `results.json` var glabāt bez katras epizodes rezultāta.
 
 **Labirints: 0,6**
 
-Atņemts:
-
-- L1 Kopīgais formāts, atrisina (−0,1): Nelasa `.txt` failus; karte ierakstīta kodā. Risināšanas algoritma nav.
-- L3 Soļi un laiks (−0,1): Skaita tikai paša spēlētāja gājienus un laiku; algoritmu vai karšu salīdzinājuma nav.
-- L4 Pats atrod kartes (−0,1)
-- L5 Sava karte (−0,1): Kartes faila nav.
-
 Jautājumi:
 
 1. Kur tavā programmā ir algoritms, kas atrod ceļu? Ja tāda nav, kā tu to uzrakstītu?
@@ -181,10 +168,6 @@ Jautājumi:
 
 **IMDB: 0,9**
 
-Atņemts:
-
-- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `--interactive` strādā, bet 3 pārliecinātākās kļūdas nav izskaidrotas: atskaitē tikai ID un termini, README vispārīgi apraksta vienu.
-
 Jautājumi:
 
 1. Kā `TfidfVectorizer` pārvērš tekstu vektorā? Kāpēc vektors ir „retināts”?
@@ -194,11 +177,6 @@ Jautājumi:
 5. Kāpēc tev ir sava `load_data.py` kopija, nevis kopīgā `imdb/load_data.py`?
 
 **Čūska: 0,8**
-
-Atņemts:
-
-- C1 Mācās ar Q tabulu, bez stratēģijas (−0,1): Q tabula, bet trenēta ar paša pārveidotu vidi un kartēm (12 × 16 bez malu sienām), nevis ar kopīgo `snake_env.py`.
-- C4 Uzlabojumi, nejaušais, pārnese (−0,1): `train.py` un testi krīt: `FileNotFoundError: maps/karte_4.txt`. Pārnese mērīta citā vidē, rezultāti nav salīdzināmi.
 
 Kopīgais `snake/tournament.py` (20 spēles × 4 kartes): 7,8 vidēji (7. vieta no 8). Kļūdu un laika pārsniegumu nav.
 
@@ -222,10 +200,6 @@ Jautājumi:
 
 **Ceļa zīmes: 0,9**
 
-Atņemts:
-
-- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 5 eksperimenti, tests 98,61 %, macro F1 0,980, bet 3 kļūdas nav izskaidrotas: tabulā „kļūdas iemesls jāvērtē attēlā”, tikai izmērs un gaišums.
-
 Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json`.
 
 Jautājumi:
@@ -247,12 +221,6 @@ Tic-Tac-Toe: mapē `Arturs bez z/` ir tikai `gui.py`, identisks kopīgajam. Lai 
 
 **Labirints: 0,7**
 
-Atņemts:
-
-- L1 Kopīgais formāts, atrisina (−0,1): Sākumu pazīst tikai kā `S/P/@`, mērķi kā `E/G/F/T`. `A` un `B` nepazīst, tāpēc neatver nevienu kursa karti: „neatpazīts simbols 'A'”.
-- L4 Pats atrod kartes (−0,1): Meklē mapē `maze/` un `maps/`, bet visas kartes noraida (L1 dēļ): „Mapē nav atrasta derīga .txt karte”.
-- L5 Sava karte (−0,1): Nav.
-
 Jautājumi:
 
 1. Kāpēc programma neatver nevienu kartes failu mapē `maze/`? Ko vajadzētu mainīt?
@@ -272,11 +240,6 @@ Jautājumi:
 
 **IMDB: 0,8**
 
-Atņemts:
-
-- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): Konsolē un GUI ar pārliecību un vārdu svariem, bet visām 3 kļūdām viens un tas pats kodā ierakstīts teikums („Modelis balstās uz leksiskajiem svariem un nevar pilnībā uztvert sarkasma, ironijas …”).
-- I5 Palaižams, bez datiem, atskaite (−0,1): Palaižams no nulles (75 s), dati nav repozitorijā, bet atskaites nav: README apraksta tikai lietotnes atvēršanu, rezultātu un secinājumu nav.
-
 Jautājumi:
 
 1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos?
@@ -287,26 +250,16 @@ Jautājumi:
 
 **Ceļa zīmes: 0,9**
 
-Atņemts:
-
-- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 4 eksperimenti, tests 98,65 %, macro F1 0,979, bet 3 kļūdu „skaidrojumus” ģenerē kods (`_error_reason`: gaišums, asums, ātruma zīmju saraksts), tie nav paša rakstīti.
-
 Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json`.
 
 Jautājumi:
 
 1. Ko dara konvolūcijas slānis? Ko rāda 7. attēls (*feature maps*)?
 2. Cik ilgi uz tava datora strādāja `train.py`, un kurā epohā validācijas precizitāte bija vislabākā?
-3. Kā `_error_reason` nosaka, ka attēls ir „tumšs” vai „izplūdis”? Vai tas tiešām ir kļūdas iemesls?
 4. Kāpēc normalizācija pēc katra konvolūcijas slāņa deva lielāko pieaugumu?
 5. Ko pārbauda `test_signs.py`?
-6. Kas ir `ZIIMES.py`? (tukšs fails, to var izdzēst)
 
 **Čūska: 0,9**
-
-Atņemts:
-
-- C1 Mācās ar Q tabulu, bez stratēģijas (−0,1): Kartēs, kuru sienas atpazīst, aģents iet pa iepriekš aprēķinātu Hamiltona ciklu (`cycle.py`); Q tabula tikai rezervei. Ar roku rakstīta stratēģija (noteikumi 4.1).
 
 Kopīgais `snake/tournament.py` (20 spēles × 4 kartes): 55,0 vidēji, 1. vieta, bet tikai Hamiltona cikla dēļ. Kļūdu un laika pārsniegumu nav.
 
@@ -319,10 +272,6 @@ Jautājumi:
 5. Kas notiek, ja ε visu laiku ir 0?
 
 **Tic-Tac-Toe: 0,9**
-
-Atņemts:
-
-- T4 Laiks (−0,1): Lielākais 0,90 s; 136 no 260 izsaukumiem virs 0,5 s (budžets 0,82 s). Limits 1 s, bet rezerve maza.
 
 Pārbaudē ar testa botiem: zaudē Test2 un Test3, ar Test1 1 : 1.
 
@@ -341,10 +290,6 @@ Game of Life: fails `Game of life Kārlis.py` ir mapes `game-of-life/` saknē, n
 ### Klāvs
 
 **Labirints: 0,9**
-
-Atņemts:
-
-- L5 Sava karte (−0,1): Karte ir, bet ejas apzīmētas ar `.`, nevis atstarpi; noteikumi prasa savā kartē kopīgo formātu. Ances un Valtera programma to neatver.
 
 Piezīme: `Klavs_maze_kopija.py` ir lieks fails (tas pats kods, atšķiras viena docstring rinda).
 
@@ -391,10 +336,6 @@ Jautājumi:
 
 **Ceļa zīmes: 0,9**
 
-Atņemts:
-
-- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 5 eksperimenti, tests 98,66 %, macro F1 0,982, bet 3 kļūdas nav izskaidrotas: tabulā „kļūdas iemesls jāvērtē attēlā”, tikai izmērs un gaišums.
-
 Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json`.
 
 Jautājumi:
@@ -406,12 +347,6 @@ Jautājumi:
 5. Kāpēc „Bīstami pagriezieni” jaucas ar „Krustojums ar mazāk svarīgu ceļu”?
 
 **Čūska: 0,7**
-
-Atņemts:
-
-- C1 Mācās ar Q tabulu, bez stratēģijas (−0,1): Q tabula izvēlas tikai no `safe_actions`: ar roku rakstīts filtrs izmet gājienus, pēc kuriem nāve 1–2 soļos.
-- C4 Uzlabojumi, nejaušais, pārnese (−0,1): Nav ≥ 3 uzlabojumu tabulas ar rezultātiem, nav salīdzinājuma ar nejaušo; sava karte `karte_klavs` ir kopīgajā `maps/` un izmantota treniņā, tātad pārneses nav.
-- C5 `report.html` ar 5 atskaitēm (−0,1): Nav „pirms un pēc” (10/100/1000 spēles); atskaites bez numuriem.
 
 Kopīgais `snake/tournament.py` (20 spēles × 4 kartes): v2 26,3, v1 14,8. Kļūdu un laika pārsniegumu nav.
 
@@ -463,10 +398,6 @@ Jautājumi:
 
 **IMDB: 0,9**
 
-Atņemts:
-
-- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `interactive` un GUI ar varbūtību strādā, bet 3 pārliecinātākās kļūdas tikai parādītas (`top_errors.html`), nav izskaidrotas.
-
 Jautājumi:
 
 1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos?
@@ -476,10 +407,6 @@ Jautājumi:
 5. Kāpēc Naive Bayes bija vājāks?
 
 **Ceļa zīmes: 0,9**
-
-Atņemts:
-
-- S3 Eksperimenti, acc, macro F1, kļūdas (−0,1): 3 eksperimenti, tests 96,02 %, macro F1 0,944; 3 kļūdas tikai attēlā un tabulā ar vienu vispārīgu teikumu.
 
 Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda un `report.html`.
 
@@ -492,12 +419,6 @@ Jautājumi:
 5. Kas ir `zimes.py` un `app.py`, un ar ko tie atšķiras no `live.py`?
 
 **Čūska: 0,7**
-
-Atņemts:
-
-- C1 Mācās ar Q tabulu, bez stratēģijas (−0,1): `choose_action` pirms Q tabulas izmet gājienus, pēc kuriem uzreiz nāve (`safe_actions`), un soda jau apmeklētās šūnas: darbību daļēji izvēlas ar roku rakstīts noteikums (tāpat kā Klāvam).
-- C4 Uzlabojumi, nejaušais, pārnese (−0,1): Nav nejaušā aģenta mērījuma, 3 uzlabojumu salīdzinājuma, savas kartes un pārneses.
-- C5 `report.html` ar 5 atskaitēm (−0,1): Atskaitē 3 sadaļas (apmācības gaitas vēsture nav saglabāta, novērtējums pa kartēm, metode), nevis 5 atskaites.
 
 Kopīgais `snake/tournament.py` (20 spēles × 4 kartes): 6,1 vidēji, 9. vieta no 10 (kopā ar testa aģentiem). 1 laika pārsniegums.
 
@@ -517,12 +438,6 @@ Game of Life: liekie faili `Thumbs.db` un divi `.webp` attēli; programma tos ti
 
 **Labirints: 0,7**
 
-Atņemts:
-
-- L3 Soļi un laiks (−0,1): Salīdzina soļus un apmeklētās šūnas, bet laiku nemēra.
-- L4 Pats atrod kartes (−0,1): Karte jāatver ar „Browse” vai jānorāda komandrindā.
-- L5 Sava karte (−0,1): Kartes faila nav; ir tikai kodā iebūvēts labirints.
-
 Piezīme: `numpy` un `matplotlib` nav pievienoti `maze/requirements.txt`.
 
 Jautājumi:
@@ -534,10 +449,6 @@ Jautājumi:
 5. Kā tu salīdzinātu algoritmus pēc laika, nevis tikai pēc soļiem?
 
 **Blackjack: 0,9**
-
-Atņemts:
-
-- B5 Kārtīga mape (−0,1): Lieks `final bot.py` (cits funkciju formāts). README apraksta failu `blackjack_bot.py`, kura nav, un 6 kavas.
 
 Jautājumi:
 
@@ -575,10 +486,6 @@ Jautājumi:
 
 **Tic-Tac-Toe: 0,9**
 
-Atņemts:
-
-- T4 Laiks (−0,1): Lielākais 0,82 s; 145 no 260 izsaukumiem virs 0,5 s (budžets 0,80 s). Limits 1 s, bet rezerve maza.
-
 Jautājumi:
 
 1. Kas ir negamax, un kā tas atšķiras no minimaksa? Kāpēc rezultātam maina zīmi (`-_negamax(...)`)?
@@ -590,11 +497,6 @@ Jautājumi:
 
 **IMDB: 0,8**
 
-Atņemts:
-
-- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `--interactive` ir, bet `top_errors.html` tikai parāda 3 kļūdas, neskaidro iemeslu.
-- I5 Palaižams, bez datiem, atskaite (−0,1): Nepalaižas no repozitorija: `ModuleNotFoundError: load_data` (mape `imdb` netiek pievienota `sys.path`, kā prasa noteikumi). Ar `PYTHONPATH=imdb` strādā līdz galam.
-
 Piezīme: `sentiment_model.py` izmanto `clean_text` no kopīgā `imdb/load_data.py`. Zane to pārrakstīja savā PR
 (slenga vārdu saraksti un marķieri `__negative_...__`), un tagad tas ir kopīgajā failā, nevis Zanes mapē.
 
@@ -602,7 +504,6 @@ Jautājumi:
 
 1. Kā TF-IDF pārvērš atsauksmi skaitļos?
 2. Ko dara tavi slenga marķieri `__negative_bad__`? Kāpēc tas var palīdzēt, ja modelis jau redz vārdu „bad”?
-3. Tu izvēlies labāko modeli pēc testa kopas F1. Kāpēc tā nedrīkst darīt? Kā to izlabot?
 4. Kāpēc saraksts `stop_words=["not","no","never"]` pasliktina rezultātu?
 5. Paskaidro vienu no 3 pārliecinātākajām kļūdām `top_errors.html`.
 6. Kāpēc tava `clean_text` ir kopīgajā `load_data.py`, nevis tavā mapē?
