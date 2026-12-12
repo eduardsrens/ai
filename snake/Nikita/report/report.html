@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><title>Čūska, kas mācās — Nikita</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 1000px; margin: 30px auto; padding: 0 16px; color: #222; }
+img { max-width: 100%; border: 1px solid #ddd; }
+table { border-collapse: collapse; margin: 10px 0; } td, th { border: 1px solid #ccc; padding: 4px 9px; text-align: center; }
+figure { margin: 18px 0; } figcaption { color: #444; }
+</style></head><body>
+<h1>Čūska, kas mācās (Q-learning)</h1>
+<p>Atskaiti ģenerē <code>train.py</code>. Katrs eksperiments trenēts 3000 spēles (sēklas no 1000),
+α un γ kā tabulā, ε no 1 līdz 0,01. Labākais izvēlēts pēc validācijas (sēklas 500–519) kartēs 1–3.
+Sava karte (<code>karte.txt</code>) treniņā netiek izmantota: tā ir pārneses pārbaude.</p>
+<h2>Saturs</h2>
+<ol>
+<li><a href="#e">Eksperimentu tabula</a></li>
+<li><a href="#f1">1. att. Mācīšanās līkne</a></li>
+<li><a href="#f2">2. att. Pirms un pēc: čūska pēc 10, 100 un 1000 spēlēm</a></li>
+<li><a href="#f3">3. att. Nejaušais, bāzes un labākais aģents</a></li>
+<li><a href="#f4">4. att. Nāves iemesli</a></li>
+<li><a href="#f5">5. att. Nāves vietu siltumkarte</a></li>
+</ol>
+
+<h2 id="e">Eksperimenti</h2>
+<p>1. tabula. Vidēji āboli validācijā (20 spēles katrā kartē, ε = 0). „Stāvokļi” — cik dažādu stāvokļu ir Q tabulā.</p>
+<table><tr><th>Kods</th><th>Eksperiments</th><th>Stāvokļi</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>mana karte</th>
+<th>Vidēji 1–3</th><th>min</th></tr>
+<tr><td>E1</td><td>Bāze: 11 kopīgās pazīmes, karte_1</td><td>255</td><td>23.9</td><td>13.8</td><td>4.6</td><td>5.2</td><td>14.1</td><td>0.3</td></tr>
+<tr><td>E2</td><td>Relatīvs ābola virziens (7 pazīmes)</td><td>64</td><td>24.4</td><td>15.2</td><td>2.1</td><td>5.2</td><td>13.9</td><td>0.3</td></tr>
+<tr><td>E3</td><td>+ slazdu pazīmes (10)</td><td>199</td><td>50.4</td><td>50.0</td><td>13.7</td><td>22.3</td><td>38.0</td><td>2.1</td></tr>
+<tr><td>E4</td><td>+ treniņš visās 3 kartēs</td><td>200</td><td>39.3</td><td>29.9</td><td>20.5</td><td>22.0</td><td>29.9</td><td>1.7</td></tr>
+<tr><td>E5</td><td>+ ±0,1 par soli tuvāk / tālāk ābolam</td><td>200</td><td>50.4</td><td>17.4</td><td>20.4</td><td>19.3</td><td>29.4</td><td>1.6</td></tr>
+<tr><td>E6</td><td>E5 ar γ = 0,95 un lēnāku ε (× 0,998)</td><td>193</td><td>38.5</td><td>34.1</td><td>4.2</td><td>11.2</td><td>25.6</td><td>1.0</td></tr>
+<tr><td>E7</td><td>E3 + redzamības pazīmes (12), karte_1</td><td>363</td><td>50.5</td><td>9.0</td><td>3.6</td><td>3.6</td><td>21.0</td><td>2.3</td></tr>
+<tr><td>E8</td><td>E7 + treniņš visās 3 kartēs</td><td>362</td><td>47.2</td><td>43.7</td><td>10.2</td><td>34.9</td><td>33.7</td><td>1.9</td></tr>
+<tr style="font-weight:bold"><td>E9</td><td>E8 + ±0,1 par soli tuvāk / tālāk ābolam</td><td>362</td><td>42.5</td><td>38.9</td><td>36.6</td><td>27.1</td><td>39.3</td><td>1.7</td></tr></table>
+
+<figure id="f1"><img src="fig1_macisanas_likne.png" alt="Mācīšanās līkne">
+<figcaption><b>1. att.</b> Āboli treniņa spēlēs (slīdošais vidējais no 100). Sākumā ε ≈ 1 un čūska kustas nejauši;
+kad ε samazinās, rezultāts aug. E4–E6, E8 un E9 trenējas visās trīs kartēs pēc kārtas, tāpēc to līknes ir zemākas
+(karte_3 ir grūtāka). Validācijā (1. tabula) tomēr labākais ir E9, jo tas vienīgais labi spēlē karte_3.</figcaption></figure>
+
+<figure id="f2"><table><tr><td><img src='fig2_pec_10.gif' alt='pēc 10 spēlēm'><br>Pēc 10 spēlēm: 5 āboli, beigas — ķermenis</td><td><img src='fig2_pec_100.gif' alt='pēc 100 spēlēm'><br>Pēc 100 spēlēm: 17 āboli, beigas — ķermenis</td><td><img src='fig2_pec_1000.gif' alt='pēc 1000 spēlēm'><br>Pēc 1000 spēlēm: 62 āboli, beigas — ķermenis</td></tr></table>
+<figcaption><b>2. att.</b> Labākā eksperimenta (E9) Q tabula pēc 10, 100 un 1000 treniņa spēlēm, spēle kartē
+karte_1 (sēkla 500, ε = 0). Pēc 10 spēlēm tabula gandrīz tukša, čūska drīz ietriecas; pēc 1000 spēlēm tā mērķtiecīgi
+ķer ābolus.</figcaption></figure>
+
+<figure id="f3"><img src="fig3_salidzinajums.png" alt="Salīdzinājums">
+<figcaption><b>3. att.</b> Gala salīdzinājums turnīra sēklās 42–61. Nejaušais aģents apēd vidēji
+0.0 ābolus, bāzes (E1) 11.7,
+labākais (E9) 35.9 kartēs 1–3.</figcaption></figure>
+<table><tr><th>Aģents</th><th>karte_1</th><th>karte_2</th><th>karte_3</th><th>mana karte</th></tr><tr><td>Nejaušais</td><td>0.0</td><td>0.1</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>Bāze (E1)</td><td>20.7</td><td>8.8</td><td>5.5</td><td>4.5</td></tr>
+<tr><td>Labākais (E9)</td><td>38.8</td><td>35.0</td><td>34.0</td><td>25.4</td></tr></table>
+
+<figure id="f4"><img src="fig4_naves_iemesli.png" alt="Nāves iemesli">
+<figcaption><b>4. att.</b> Kā beidzas spēles. „Riņķošana” — čūska pārāk ilgi nevar atrast ābolu (bada nāve).
+Bāzes aģents kartēs ar sienām bieži riņķo, labākais biežāk iet bojā, ietriecoties savā ķermenī, kad ir jau garš.</figcaption></figure>
+
+<figure id="f5"><img src="fig5_siltumkarte.png" alt="Siltumkarte">
+<figcaption><b>5. att.</b> Labākā aģenta nāves vietas (100 spēles katrā kartē). Kartēs ar sienām nāves sakoncentrējas
+pie iekšējām sienām un šaurajās ejās.</figcaption></figure>
+</body></html>

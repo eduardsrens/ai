@@ -1,0 +1,255 @@
+{
+ "experiments": [
+  {
+   "code": "E1",
+   "desc": "Bāze: vārdi (1-grammas) + LogReg",
+   "cfg": {},
+   "val_acc": 0.8836,
+   "val_f1": 0.8853427895981087,
+   "vocab": 74011,
+   "seconds": 8.3
+  },
+  {
+   "code": "E2",
+   "desc": "+ bigrammas (1, 2), min_df=2",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2
+   },
+   "val_acc": 0.8874,
+   "val_f1": 0.888492770845712,
+   "vocab": 368558,
+   "seconds": 20.5
+  },
+  {
+   "code": "E3a",
+   "desc": "bigrammas, max_features=5 000",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "max_features": 5000
+   },
+   "val_acc": 0.881,
+   "val_f1": 0.8823413090765276,
+   "vocab": 5000,
+   "seconds": 18.9
+  },
+  {
+   "code": "E3b",
+   "desc": "bigrammas, max_features=20 000",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "max_features": 20000
+   },
+   "val_acc": 0.888,
+   "val_f1": 0.8891089108910891,
+   "vocab": 20000,
+   "seconds": 19.0
+  },
+  {
+   "code": "E3c",
+   "desc": "bigrammas, max_features=50 000",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "max_features": 50000
+   },
+   "val_acc": 0.8906,
+   "val_f1": 0.8918758647954141,
+   "vocab": 50000,
+   "seconds": 19.5
+  },
+  {
+   "code": "E4a",
+   "desc": "bigrammas + stop_words='english'",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "stop": "english"
+   },
+   "val_acc": 0.8824,
+   "val_f1": 0.8852906749902458,
+   "vocab": 254743,
+   "seconds": 11.3
+  },
+  {
+   "code": "E4b",
+   "desc": "bigrammas + stop-vārdi, bet paturot not/no/never",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "stop": "english_bez_nolieguma"
+   },
+   "val_acc": 0.8858,
+   "val_f1": 0.8881488736532811,
+   "vocab": 259184,
+   "seconds": 11.7
+  },
+  {
+   "code": "E5a",
+   "desc": "bigrammas + Naive Bayes",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "clf": "nb",
+    "alpha": 0.3
+   },
+   "val_acc": 0.8834,
+   "val_f1": 0.8825307273826315,
+   "vocab": 368558,
+   "seconds": 15.4
+  },
+  {
+   "code": "E5b",
+   "desc": "bigrammas + LinearSVC",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "clf": "svm",
+    "C": 0.5
+   },
+   "val_acc": 0.9,
+   "val_f1": 0.9010684606252474,
+   "vocab": 368558,
+   "seconds": 17.0
+  },
+  {
+   "code": "E6a",
+   "desc": "bigrammas + sublinear_tf + LogReg C=4",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "sublinear": true,
+    "C": 4
+   },
+   "val_acc": 0.899,
+   "val_f1": 0.9000197980597902,
+   "vocab": 368558,
+   "seconds": 20.3
+  },
+  {
+   "code": "E6b",
+   "desc": "bigrammas + sublinear_tf + LogReg C=10",
+   "cfg": {
+    "ngram": [
+     1,
+     2
+    ],
+    "min_df": 2,
+    "sublinear": true,
+    "C": 10
+   },
+   "val_acc": 0.9018,
+   "val_f1": 0.9027144838517931,
+   "vocab": 368558,
+   "seconds": 21.4
+  },
+  {
+   "code": "E6c",
+   "desc": "1–3 grammas + sublinear_tf + LogReg C=10",
+   "cfg": {
+    "ngram": [
+     1,
+     3
+    ],
+    "min_df": 2,
+    "sublinear": true,
+    "C": 10
+   },
+   "val_acc": 0.9052,
+   "val_f1": 0.9061014263074485,
+   "vocab": 756302,
+   "seconds": 36.4
+  }
+ ],
+ "final": {
+  "code": "E6c",
+  "desc": "1–3 grammas + sublinear_tf + LogReg C=10",
+  "test_acc": 0.90956,
+  "test_f1": 0.9095780843831234,
+  "baseline_test_acc": 0.8866,
+  "baseline_test_f1": 0.886776628459603
+ },
+ "auc": 0.9686009280000001,
+ "confusion_matrix": [
+  [
+   11367,
+   1133
+  ],
+  [
+   1128,
+   11372
+  ]
+ ],
+ "length": {
+  "length_bins": [
+   "< 100",
+   "100–149",
+   "150–199",
+   "200–299",
+   "300–499",
+   "≥ 500"
+  ],
+  "length_acc": [
+   91.70072304306822,
+   91.33767172812726,
+   90.47326367547633,
+   91.20409906063193,
+   89.99426605504587,
+   90.70772555375473
+  ],
+  "length_counts": [
+   3181,
+   6915,
+   4881,
+   4684,
+   3488,
+   1851
+  ]
+ },
+ "top_errors": [
+  {
+   "index": 4118,
+   "label": 0,
+   "proba_pos": 0.9944156408094686
+  },
+  {
+   "index": 15208,
+   "label": 1,
+   "proba_pos": 0.007988554563507095
+  },
+  {
+   "index": 6245,
+   "label": 0,
+   "proba_pos": 0.9907835706786879
+  }
+ ]
+}
