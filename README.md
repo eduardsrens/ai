@@ -13,7 +13,7 @@ Jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļ
 | [Artūrs](#artūrs) | X | 0,6 | 1,0 | 1,0 | 0,9 | 0,9 | 0,8 | **5,2** |
 | [Kārlis](#kārlis) | X | 0,7 | 0,9 | 1,0 | 0,8 | 0,9 | 0,9 | **5,2** |
 | [Klāvs](#klāvs) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
-| [Ņikita](https://github.com/nikadon54-pixel/ai) | – | – | – | – | – | – | – | – |
+| [Ņikita](#ņikita) | – | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
 | [Undīne](#undīne) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,9 | 0,7 | **5,5** |
 | [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
 | [Zane](#zane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
@@ -377,6 +377,69 @@ Jautājumi:
 3. Kāpēc validācijai lieto citas sēklas nekā treniņam un turnīram?
 4. Kāpēc Q tabula nederētu, ja stāvoklis būtu viss laukums?
 5. Kuru versiju (v1 vai v2) atstāsi, un ar ko tās atšķiras?
+
+### Ņikita
+
+**Labirints: 1,0**
+
+Jautājumi:
+
+1. Kāpēc A* apskata mazāk šūnu nekā BFS, bet strādā lēnāk?
+2. Kāpēc kartēs bez cilpām visi četri algoritmi atrod vienu un to pašu ceļu?
+3. Kāpēc Manhetenas attālums ir pieļaujama heiristika A*?
+4. Kāpēc laiku mēri kā mediānu, nevis vidējo?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā aprēķina patieso skaitu, un kāpēc tekošo skaitu dala ar atlikušo kavu skaitu?
+2. `decide_action` nesaņem `decks_remaining`. Kā tu zini atlikušo kavu skaitu?
+3. Kāpēc šajā turnīrā pret dīlera dūzi nedala A,A un pret 10 nedubulto 11?
+4. Kāpēc ar 16 pret 10 stāv jau pie TC ≥ 0?
+5. Kāpēc 100 partiju turnīrā skaitīšanas priekšrocība maz ietekmē uzvarētāju?
+
+**Tic-Tac-Toe: 1,0**
+
+Jautājumi:
+
+1. Kas ir VCF, un kāpēc to meklēt ir lētāk nekā parastu pārlasi?
+2. Kā `classify` atšķir atvērto četrinieku no parastā?
+3. Kāpēc gājiens 4-3 uzvar?
+4. Kā darbojas tavs `swap2_respond`?
+5. Ko vajadzētu pievienot, lai uzvarētu Test4?
+
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Ko dara `sublinear_tf` un parametrs C, un kāpēc kopā tie deva lielāko pieaugumu?
+3. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
+4. Kāpēc LinearSVC nepiedalījās gala modeļa izvēlē?
+5. Kāpēc „Not bad, actually pretty fun!” modelis vērtē kā negatīvu?
+
+**Ceļa zīmes: 1,0**
+
+Treniņu nepalaidu (CPU, stundas): vērtēts pēc koda, `report.html` un `results.json` (sakrīt ar README).
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko rāda 4. attēls (*feature maps*)?
+2. Kurā epohā sākās pārmācīšanās bez augmentācijas, un pēc kā to redzi?
+3. Kāpēc treniņu un validāciju nedrīkst dalīt nejauši pa attēliem?
+4. Kāpēc normalizāciju ieliki modeļa iekšā?
+5. Kāpēc modelis kļūdās ar ~100 % pārliecību?
+
+**Čūska: 1,0**
+
+Jautājumi:
+
+1. Uzraksti Q atjaunošanas formulu un paskaidro katru locekli.
+2. Ko dara tava slazda pazīme? Ar ko tā atšķiras no BFS ceļa meklēšanas?
+3. Kāpēc treniņš trijās kartēs ar 10 pazīmēm (E4) sabojāja karte_1 un karte_2?
+4. Kāpēc E6 ar lēnāku ε bija sliktāks?
+5. Kāpēc viss laukums nevar būt stāvoklis Q tabulā?
 
 ### Undīne
 
