@@ -6,19 +6,14 @@
 
 ## Spēlēšana un salīdzināšana
 
-No repozitorija mapes palaid:
+No repozitorija saknes palaid oficiālo botu turnīru:
 
 ```powershell
-python .\klava_bots.py
+python tic-tac-toe\main.py --cli
 ```
 
-Izvēlies botu A un botu B, tad nospied **Botu savstarpējā cīņa**. Sākuma loma
-mainās katrā nākamajā mačā. Ar `--test` pārbauda obligātos gājienus un laika
-limitu:
-
-```powershell
-python .\klava_bots.py --test
-```
+Turnīrs automātiski ielādē šo botu no `tic-tac-toe/Klavs/bot.py` un salīdzina
+to ar pārējiem derīgajiem botiem. Katrā pārī sākuma loma mainās.
 
 ## Pašreizējais lokālais salīdzinājums
 

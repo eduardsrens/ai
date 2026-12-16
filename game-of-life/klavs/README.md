@@ -16,3 +16,4 @@ python "game-of-life\klavs\10.uzdevums.py"
 - `Jauns` izveido nejaušu populāciju.
 - `Notīrīt` atjauno tukšu režģi.
 - Slidinātājs maina simulācijas ātrumu.
+- Režģis ir ierobežots līdz 30 × 50 šūnām; ārpus malām šūnas neveidojas.

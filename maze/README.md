@@ -70,7 +70,7 @@ zvaigznes.
 
 ## Klāva labirinta risinātājs
 
-Grafisks BFS/DFS vizualizētājs ar termināļa režīmu. `Klavs_maze_kopija.py` (agrāk `JusJaunards_maze.py`) ir tā pati programma ar citu aprakstu.
+Grafisks BFS/DFS vizualizētājs ar termināļa režīmu.
 
 ## Kur to izmanto praksē
 

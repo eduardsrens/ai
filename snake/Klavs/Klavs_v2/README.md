@@ -1,14 +1,13 @@
 # Klāvs V2 — Q-learning čūska
 
-Šī ir atsevišķa V2 mape, lai esošā Klāva versija paliktu neskarta. Oficiālais
-turnīrs automātiski atrod `snake/Klavs/Klavs_v2/agent.py`.
+Šī ir vienīgā Klāva versija, ko iesniedz oficiālajam turnīram. Tas automātiski
+atrod `snake/Klavs/Klavs_v2/agent.py`.
 
 ## Mērķis un salīdzinājums
 
-Turnīrā katrs aģents spēlē 20 spēles katrā kartē ar sēklām 42–61. Esošā
-Klāva tabula šajā pašā turnīrā sasniedza 14,8 ābolus vidēji; Žana tabula —
-38,7. V2 netiks uzskatīts par uzlabojumu, kamēr tas šo mērījumu neatkārtos un
-nepārspēs.
+Turnīrā katrs aģents spēlē 20 spēles katrā kartē ar sēklām 42–61. Klāva V1
+iepriekšējais rezultāts šajā turnīrā bija 14,8 āboli vidēji; Žana tabula —
+38,7. V2 sasniedz 26,3 ābolus un ir Klāva iesniegtā versija.
 
 ## Apmācība un pārbaude
 
