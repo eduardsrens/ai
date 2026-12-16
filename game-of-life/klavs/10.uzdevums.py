@@ -3,16 +3,23 @@ import tkinter as tk
 from tkinter import ttk
 
 
-def next_generation(live_cells):
-    live_cells = set(live_cells)
+def next_generation(live_cells, rows, columns):
+    live_cells = {
+        (row, column)
+        for row, column in live_cells
+        if 0 <= row < rows and 0 <= column < columns
+    }
     neighbor_counts = {}
 
     for row, column in live_cells:
         for row_offset in (-1, 0, 1):
             for column_offset in (-1, 0, 1):
                 if row_offset or column_offset:
-                    neighbor = (row + row_offset, column + column_offset)
-                    neighbor_counts[neighbor] = neighbor_counts.get(neighbor, 0) + 1
+                    neighbor_row = row + row_offset
+                    neighbor_column = column + column_offset
+                    if 0 <= neighbor_row < rows and 0 <= neighbor_column < columns:
+                        neighbor = (neighbor_row, neighbor_column)
+                        neighbor_counts[neighbor] = neighbor_counts.get(neighbor, 0) + 1
 
     return {
         cell
@@ -140,7 +147,7 @@ class GameOfLife:
         self.after_id = self.root.after(self.delay, self.animate)
 
     def step(self):
-        self.live_cells = next_generation(self.live_cells)
+        self.live_cells = next_generation(self.live_cells, self.rows, self.columns)
         self.generation += 1
         self.draw()
 
@@ -165,6 +172,8 @@ class GameOfLife:
         cell_height = self.canvas.winfo_height() / self.rows
         column = int(event.x // cell_width)
         row = int(event.y // cell_height)
+        if not 0 <= row < self.rows or not 0 <= column < self.columns:
+            return
         cell = (row, column)
         if cell in self.live_cells:
             self.live_cells.remove(cell)
