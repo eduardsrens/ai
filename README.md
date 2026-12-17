@@ -2,7 +2,7 @@
 
 ## Iesniegtie darbi
 
-Atjaunots 2026-12-12. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
+Atjaunots 2026-12-17. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
 **–** — nav iesniegts, tukšs lauks — darbs vēl nav uzdots. **Kopā** — visu novērtēto darbu punktu summa.
 Jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļā
 [Vērtējumi](#vērtējumi) faila beigās.
@@ -15,7 +15,7 @@ Jautājumi aizstāvēšanai un piezīmes (liekie faili, kas jāizlabo) ir sadaļ
 | [Klāvs](#klāvs) | X | 0,9 | 1,0 | 1,0 | 1,0 | 0,9 | 0,7 | **5,5** |
 | [Ņikita](#ņikita) | – | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
 | [Undīne](#undīne) | X | 1,0 | 1,0 | 1,0 | 0,9 | 0,9 | 0,7 | **5,5** |
-| [Valters](#valters) | X | 0,7 | – | 0,9 | – | – | – | **1,6** |
+| [Valters](#valters) | X | 0,7 | 1,0 | 0,9 | 1,0 | 0,9 | 1,0 | **5,5** |
 | [Zane](#zane) | X | 1,0 | 0,9 | 1,0 | 0,8 | 1,0 | 1,0 | **5,7** |
 | [Žans](#žans) | X | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | 1,0 | **6,0** |
 
@@ -539,6 +539,55 @@ Jautājumi:
 3. Apmācības simulācija lieto 6 kavu kurpi, turnīrs 4. Kā tas ietekmē rezultātu?
 4. Kāpēc likme ir ne vairāk kā 3 vienības (30)? Ko tas dod salīdzinājumā ar agresīvākiem botiem?
 5. Izskaidro 16 pret 10 novirzi. Kāpēc tā atkarīga no patiesā skaita?
+
+**Tic-Tac-Toe: 1,0**
+
+Partijas (Valters sāk / otrais): Test1 2:0, Test2 2:0, Test3 1:1, Test4 0:2, Kārlis 2:0, Undīne 2:0, Ņikita 1 + neizšķirts,
+Ance 1:1, Zane 0 + neizšķirts, Artūrs 0:2, Klāvs 0:2, Žans 0:2.
+
+Jautājumi:
+
+1. Kā `_score_move` novērtē rūtiņu? Kāpēc logs ar pretinieka figūru netiek skaitīts, un kāpēc svari aug tik strauji?
+2. Ko dod reizinātājs (1 + atvērtie gali)? Kāpēc aizsardzībai ir 1,1?
+3. `get_move` bloķē tikai tad, ja pretinieks var uzvarēt jau nākamajā gājienā. Kas notiek ar atvērtu trijnieku vai
+   dubultu draudu?
+4. Kā `swap2_respond` izvēlas krāsu? Kāpēc tas nekad neizvēlas `PLACE_TWO`?
+5. Kāpēc bots zaudē Test4, Žanam un Klāvam? Ko tu uzlabotu vispirms?
+
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Ko dara `sublinear_tf`?
+2. Kāpēc bigrammas ar `max_features=5000` rezultātu pasliktināja, bet ar 20 000 uzlaboja?
+3. Ko nozīmē C = 30, un kāpēc to izvēlējies validācijā, nevis testā?
+4. Kāpēc stop-vārdu sarakstā atstāji „not”, „no” un „never”?
+5. Kļūda 12061: kāpēc uzskati, ka tā ir marķējuma kļūda? Ko tas nozīmē par testa precizitāti?
+
+**Ceļa zīmes: 0,9**
+
+Treniņu nepalaidu: vērtēts pēc koda, `report.html` un README.
+
+Jautājumi:
+
+1. Ko dara konvolūcijas slānis? Ko rāda 6. attēls (*feature maps*)?
+2. Kāpēc BatchNorm deva lielāko pieaugumu (75,6 % → 87,7 %)?
+3. Kāpēc treniņu un validāciju nedrīkst dalīt nejauši pa attēliem?
+4. Kāpēc klašu svari (E7) nepalīdzēja, lai gan klases nav līdzsvarotas?
+
+**Čūska: 1,0**
+
+Turnīra kartēs (`snake/tournament.py` spēles, 20 × sēklas 42–61): karte_1 17,8, karte_2 13,1, karte_3 7,1,
+karte_klavs 14,0 → vidēji 13,0. Kļūdu un laika pārsniegumu nav. `train.py` nav atkārtots.
+
+Jautājumi:
+
+1. Ko nozīmē katrs loceklis Q atjaunošanas formulā?
+2. Kas notiek, ja ε visu laiku ir 0? Ja tas visu laiku ir 1?
+3. Kāpēc E4 tabulai treniņā bija zemākais vidējais, bet tu to izvēlējies turnīram? Kā izvēlējies, ja pārbaudīji
+   turnīra sēklās?
+4. Kāpēc savā kartē čūska apēd tikai 1,2 ābolu? Ko pazīmēs pievienotu?
+5. README raksta par 30 000 spēlēm un 256 stāvokļiem, bet `q_table.json` ir E4 ar 6000 spēlēm. Kas ir pareizi?
 
 ### Zane
 
