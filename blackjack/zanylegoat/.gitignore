@@ -1,0 +1,3 @@
+# Python kešatmiņa: neiekļaut repozitorijā
+__pycache__/
+*.py[cod]
